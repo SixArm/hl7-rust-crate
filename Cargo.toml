@@ -1,0 +1,59 @@
+[package]
+name = "hl7"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.70"
+description = "HL7 v2.x message parser and builder — parse, access fields, escape, generate ACKs, and speak MLLP"
+license = "BSD-3-Clause"
+readme = "README.md"
+repository = "https://github.com/sixarm/hl7-python-conversion"
+keywords = ["hl7", "healthcare", "parser", "mllp", "hl7v2"]
+categories = ["parser-implementations", "encoding"]
+
+[dependencies]
+thiserror = "2"
+serde = { version = "1", features = ["derive"] }
+chrono = { version = "0.4", features = ["serde"] }
+rand = "0.8"
+tokio = { version = "1", features = ["net", "io-util", "rt", "macros"], optional = true }
+
+[features]
+default = []
+mllp = ["dep:tokio"]
+
+[[test]]
+name = "samples"
+path = "tests/samples.rs"
+
+[[test]]
+name = "test_parse"
+path = "tests/test_parse.rs"
+
+[[test]]
+name = "test_containers"
+path = "tests/test_containers.rs"
+
+[[test]]
+name = "test_accessor"
+path = "tests/test_accessor.rs"
+
+[[test]]
+name = "test_construction"
+path = "tests/test_construction.rs"
+
+[[test]]
+name = "test_datetime"
+path = "tests/test_datetime.rs"
+
+[[test]]
+name = "test_util"
+path = "tests/test_util.rs"
+
+[[test]]
+name = "test_escape"
+path = "tests/test_escape.rs"
+
+[[test]]
+name = "test_mllp"
+path = "tests/test_mllp.rs"
+required-features = ["mllp"]
